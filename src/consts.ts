@@ -16,10 +16,6 @@ export const SERIES = {
 		title: 'DLI 과정 확장 실습',
 		summary: 'NVIDIA DLI 로보틱스 과정(Isaac Sim 5.1 · ROS 2 Jazzy)에서 수업 범위를 넘어 직접 확장한 실습',
 	},
-	troubleshooting: {
-		title: '문제 해결',
-		summary: '30분 넘게 막혔던 문제의 증상 · 원인 · 해결 · 확인 기록',
-	},
 } as const;
 export type SeriesKey = keyof typeof SERIES;
 
