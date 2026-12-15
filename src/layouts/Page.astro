@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+interface Props {
+	title: string;
+	description: string;
+	image?: ImageMetadata;
+	article?: { pubDate: Date; updatedDate?: Date; tags?: string[] };
+	wide?: boolean;
+}
+const { wide = false, ...head } = Astro.props;
+---
+<!doctype html>
+<html lang="ko">
+	<head><BaseHead {...head} /></head>
+	<body>
+		<Header />
+		<main class={wide ? 'wide' : ''}><slot /></main>
+		<Footer />
+	</body>
+</html>

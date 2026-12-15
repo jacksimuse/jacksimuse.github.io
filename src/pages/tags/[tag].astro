@@ -1,0 +1,19 @@
+---
+import PostCard from '../../components/PostCard.astro';
+import Page from '../../layouts/Page.astro';
+import { getPosts, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag: decodeURIComponent(tagSlug(tag)) },
+		props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+	}));
+}
+const { tag, posts } = Astro.props;
+---
+<Page title={`#${tag}`} description={`'${tag}' 주제 글 모음`}>
+	<h1>#{tag}</h1>
+	{posts.map((post) => <PostCard post={post} />)}
+</Page>

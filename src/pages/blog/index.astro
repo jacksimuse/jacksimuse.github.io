@@ -1,0 +1,10 @@
+---
+import PostCard from '../../components/PostCard.astro';
+import Page from '../../layouts/Page.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Page title="글 목록" description="ROS 2 · ros2_control · Nav2 · 시뮬레이터 실측 기록 전체 목록">
+	<h1>글</h1>
+	{posts.length === 0 ? <p>첫 글을 준비하고 있어요.</p> : posts.map((post) => <PostCard post={post} />)}
+</Page>

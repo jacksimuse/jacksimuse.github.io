@@ -1,0 +1,26 @@
+# 검색엔진과 AI 검색 · 답변 서비스의 수집을 모두 허용한다.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://jacksimuse.github.io/sitemap-index.xml

@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import { GITHUB_URL } from '../consts';
+---
+<Page title="소개" description="로봇 제어 엔지니어를 준비하며 ROS 2 · ros2_control · Nav2 · 시뮬레이터를 실측으로 공부하는 기록">
+	<h1>소개</h1>
+	<p>로봇 제어 엔지니어를 준비하고 있습니다. ROS 2 배포판 차이부터 ros2_control, Nav2, 현장 하드웨어까지 레벨을 나눠 공부하고, 각 단계에서 <b>직접 돌린 결과를 숫자로</b> 남깁니다.</p>
+	<h2>글 쓰는 원칙</h2>
+	<ul>
+		<li>직접 실행한 값만 실측으로 쓰고, 계산 · 예상은 "가정" 으로 구분합니다.</li>
+		<li>배포판 · 패키지 버전 · 실행 명령을 함께 적어 다시 재현할 수 있게 합니다.</li>
+		<li>틀린 가설도 지우지 않고, 왜 틀렸는지 적습니다.</li>
+	</ul>
+	<h2>환경</h2>
+	<p>Ubuntu 24.04 · ROS 2 Jazzy (Humble 은 Docker) · Isaac Sim 5.1 · Gazebo Harmonic · MuJoCo</p>
+	<p><a href={GITHUB_URL}>GitHub</a></p>
+</Page>

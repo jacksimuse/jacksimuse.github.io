@@ -1,0 +1,12 @@
+---
+import { AUTHOR, GITHUB_URL } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer>
+	<p>© {year} {AUTHOR} · <a href="/rss.xml">RSS</a> · <a href={GITHUB_URL}>GitHub</a></p>
+	<p class="mute">수치는 직접 실행한 측정값이며, 환경과 버전은 각 글에 적었습니다.</p>
+</footer>
+<style>
+	footer { max-width: var(--wide); margin: 4rem auto 0; padding: 2rem 1rem; border-top: 1px solid var(--line); color: var(--mute); font-size: .9rem; }
+	footer p { margin: .25rem 0; }
+</style>

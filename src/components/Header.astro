@@ -1,0 +1,23 @@
+---
+import { SITE_TITLE, GITHUB_URL } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+<header>
+	<nav>
+		<a class="brand" href="/">{SITE_TITLE}</a>
+		<div class="links">
+			<HeaderLink href="/blog/">글</HeaderLink>
+			<HeaderLink href="/tags/">태그</HeaderLink>
+			<HeaderLink href="/about/">소개</HeaderLink>
+			<a href={GITHUB_URL} rel="me">GitHub</a>
+		</div>
+	</nav>
+</header>
+<style>
+	header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+	nav { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+	.brand { font-weight: 800; color: var(--ink); text-decoration: none; padding: .9rem 0; }
+	.links { display: flex; gap: .25rem; }
+	.links :global(a) { color: var(--ink); text-decoration: none; padding: .9rem .6rem; border-bottom: 3px solid transparent; }
+	.links :global(a.active) { border-bottom-color: var(--accent); }
+</style>
