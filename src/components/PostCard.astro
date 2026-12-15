@@ -1,24 +1,26 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
-import { tagSlug } from '../lib/posts';
-interface Props { post: CollectionEntry<'posts'> }
-const { post } = Astro.props;
+import { SERIES } from '../consts';
+interface Props { post: CollectionEntry<'posts'>; showSeries?: boolean }
+const { post, showSeries = true } = Astro.props;
 ---
 <article class="card">
-	<p class="meta"><FormattedDate date={post.data.pubDate} />{post.data.series && <> · {post.data.series}</>}{post.data.draft && <> · <b>초안</b></>}</p>
+	<p class="meta">
+		<FormattedDate date={post.data.pubDate} />
+		{showSeries && <> · <a href={`/series/${post.data.series}/`}>{SERIES[post.data.series].title}</a></>}
+		{post.data.draft && <> · <b class="draft">초안</b></>}
+	</p>
 	<h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-	<p>{post.data.description}</p>
-	{post.data.tags.length > 0 && (
-		<p class="tags">{post.data.tags.map((t) => <a href={`/tags/${tagSlug(t)}/`}>#{t}</a>)}</p>
-	)}
+	<p class="desc">{post.data.description}</p>
 </article>
 <style>
 	.card { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-	.card h3 { margin: .2rem 0 .4rem; font-size: 1.2rem; }
+	.card h3 { margin: .25rem 0 .4rem; font-size: 1.2rem; }
 	.card h3 a { color: var(--ink); text-decoration: none; }
 	.card h3 a:hover { color: var(--accent); }
-	.card p { margin: .2rem 0; }
-	.meta { color: var(--mute); font-size: .9rem; }
-	.tags a { margin-inline-end: .6rem; font-size: .9rem; }
+	.meta { color: var(--mute); font-size: .88rem; margin: 0; }
+	.meta a { color: var(--mute); }
+	.desc { margin: 0; color: var(--mute); }
+	.draft { color: var(--warn); }
 </style>

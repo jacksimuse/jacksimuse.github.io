@@ -1,34 +1,71 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Page from './Page.astro';
-import { tagSlug } from '../lib/posts';
+import { SERIES } from '../consts';
+import { getSeriesPosts, tagSlug } from '../lib/posts';
 
-type Props = CollectionEntry<'posts'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags, series } = Astro.props;
+interface Props { post: CollectionEntry<'posts'>; headings: MarkdownHeading[] }
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt, tags, series } = post.data;
+const toc = headings.filter((h) => h.depth === 2);
+const siblings = await getSeriesPosts(series);
+const i = siblings.findIndex((p) => p.id === post.id);
+const prev = siblings[i - 1];
+const next = siblings[i + 1];
 ---
 <Page title={title} description={description} image={heroImage} article={{ pubDate, updatedDate, tags }}>
 	<article class="post">
 		<header class="post-head">
 			<p class="meta">
+				<a href={`/series/${series}/`}>{SERIES[series].title}</a> ·
 				<FormattedDate date={pubDate} />
 				{updatedDate && <> · 고침 <FormattedDate date={updatedDate} /></>}
-				{series && <> · {series}</>}
 			</p>
 			<h1>{title}</h1>
 			<p class="lede">{description}</p>
 			{tags.length > 0 && <p class="tags">{tags.map((t) => <a href={`/tags/${tagSlug(t)}/`}>#{t}</a>)}</p>}
 		</header>
-		{heroImage && <Image src={heroImage} alt={heroAlt ?? ''} width={1200} class="hero" />}
+
+		{heroImage && <Image src={heroImage} alt={heroAlt ?? ''} width={1200} class="hero" loading="eager" />}
+
+		{toc.length > 2 && (
+			<nav class="toc" aria-label="목차">
+				<p>목차</p>
+				<ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+			</nav>
+		)}
+
 		<div class="prose"><slot /></div>
+
+		{(prev || next) && (
+			<nav class="series-nav" aria-label="시리즈 이전 다음 글">
+				{prev ? <a href={`/blog/${prev.id}/`}><span>← 이전 글</span>{prev.data.title}</a> : <span />}
+				{next ? <a class="next" href={`/blog/${next.id}/`}><span>다음 글 →</span>{next.data.title}</a> : <span />}
+			</nav>
+		)}
 	</article>
 </Page>
 <style>
-	.post-head { margin: 2rem 0 1.5rem; }
-	.post-head h1 { margin: .3rem 0 .6rem; }
-	.lede { font-size: 1.1rem; color: var(--mute); }
+	.post-head { margin: 2.25rem 0 1.5rem; }
+	.post-head h1 { margin: .4rem 0 .7rem; font-size: clamp(1.7rem, 4vw, 2.2rem); }
+	.lede { font-size: 1.08rem; color: var(--mute); margin: 0 0 .6rem; }
 	.meta { color: var(--mute); font-size: .9rem; margin: 0; }
-	.tags a { margin-inline-end: .6rem; font-size: .9rem; }
-	.hero { width: 100%; height: auto; border-radius: 10px; margin-bottom: 1.5rem; }
+	.meta a { color: var(--accent); text-decoration: none; font-weight: 700; }
+	.tags { margin: 0; }
+	.tags a { margin-inline-end: .7rem; font-size: .88rem; color: var(--mute); }
+	.hero { width: 100%; height: auto; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid var(--line); }
+	.toc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.25rem; margin-bottom: 2rem; }
+	.toc p { margin: 0 0 .3rem; font-weight: 800; font-size: .95rem; }
+	.toc ol { margin: 0; padding-inline-start: 1.25rem; font-size: .95rem; }
+	.toc a { color: var(--ink); text-decoration: none; }
+	.toc a:hover { color: var(--accent); }
+	.series-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+	.series-nav a { display: block; color: var(--ink); text-decoration: none; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; }
+	.series-nav a:hover { border-color: var(--accent); }
+	.series-nav span { display: block; color: var(--mute); font-size: .85rem; }
+	.series-nav .next { text-align: end; }
+	@media (max-width: 600px) { .series-nav { grid-template-columns: 1fr; } }
 </style>

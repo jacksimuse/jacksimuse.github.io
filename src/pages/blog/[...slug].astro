@@ -5,9 +5,9 @@ import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({ params: { slug: post.id }, props: post }));
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
-const post = Astro.props;
-const { Content } = await render(post);
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
 ---
-<BlogPost {...post.data}><Content /></BlogPost>
+<BlogPost post={post} headings={headings}><Content /></BlogPost>

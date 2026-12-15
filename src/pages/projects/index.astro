@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Page title="프로젝트" description="로봇 제어 · 시뮬레이션 프로젝트 목록">
+	<h1>프로젝트</h1>
+	<div class="list">
+		{projects.map((p) => (
+			<article class="project">
+				<h2>{p.data.title}</h2>
+				<p>{p.data.summary}</p>
+				<p class="stack">{p.data.stack.join(' · ')}</p>
+				<p class="foot">
+					{p.data.status && <span>{p.data.status}</span>}
+					{p.data.link && <a href={p.data.link}>{p.data.linkLabel ?? '보기'} →</a>}
+				</p>
+			</article>
+		))}
+	</div>
+</Page>
+<style>
+	.list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+	.project { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; background: var(--panel); }
+	.project h2 { margin: 0 0 .4rem; font-size: 1.2rem; }
+	.project p { margin: .3rem 0; }
+	.stack { color: var(--mute); font-size: .9rem; }
+	.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; color: var(--mute); }
+</style>

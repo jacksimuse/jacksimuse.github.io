@@ -1,0 +1,23 @@
+---
+import PostCard from '../../components/PostCard.astro';
+import Page from '../../layouts/Page.astro';
+import { SERIES, type SeriesKey } from '../../consts';
+import { getSeriesPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+	return (Object.keys(SERIES) as SeriesKey[]).map((series) => ({ params: { series } }));
+}
+const key = Astro.params.series as SeriesKey;
+const posts = await getSeriesPosts(key);
+---
+<Page title={SERIES[key].title} description={SERIES[key].summary}>
+	<p class="crumb"><a href="/series/">시리즈</a></p>
+	<h1>{SERIES[key].title}</h1>
+	<p class="lede">{SERIES[key].summary}</p>
+	{posts.length === 0 ? <p>준비 중이에요.</p> : posts.map((post) => <PostCard post={post} showSeries={false} />)}
+</Page>
+<style>
+	.crumb { margin: 2rem 0 0; font-size: .9rem; }
+	h1 { margin-top: .3rem; }
+	.lede { color: var(--mute); }
+</style>

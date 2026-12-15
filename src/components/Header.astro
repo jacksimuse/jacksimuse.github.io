@@ -1,23 +1,23 @@
 ---
-import { SITE_TITLE, GITHUB_URL } from '../consts';
+import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
-<header>
+<header class="site-header">
 	<nav>
 		<a class="brand" href="/">{SITE_TITLE}</a>
 		<div class="links">
 			<HeaderLink href="/blog/">글</HeaderLink>
-			<HeaderLink href="/tags/">태그</HeaderLink>
+			<HeaderLink href="/series/">시리즈</HeaderLink>
+			<HeaderLink href="/projects/">프로젝트</HeaderLink>
 			<HeaderLink href="/about/">소개</HeaderLink>
-			<a href={GITHUB_URL} rel="me">GitHub</a>
 		</div>
 	</nav>
 </header>
 <style>
-	header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
-	nav { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-	.brand { font-weight: 800; color: var(--ink); text-decoration: none; padding: .9rem 0; }
-	.links { display: flex; gap: .25rem; }
-	.links :global(a) { color: var(--ink); text-decoration: none; padding: .9rem .6rem; border-bottom: 3px solid transparent; }
+	.site-header { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 5; }
+	nav { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+	.brand { font-weight: 800; color: var(--ink); text-decoration: none; padding: .85rem 0; }
+	.links { display: flex; gap: .1rem; }
+	.links :global(a) { color: var(--ink); text-decoration: none; padding: .85rem .6rem; border-bottom: 3px solid transparent; }
 	.links :global(a.active) { border-bottom-color: var(--accent); }
 </style>

@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import { SERIES, type SeriesKey } from '../../consts';
+import { getSeriesPosts } from '../../lib/posts';
+const keys = Object.keys(SERIES) as SeriesKey[];
+const counts = Object.fromEntries(await Promise.all(keys.map(async (k) => [k, (await getSeriesPosts(k)).length])));
+---
+<Page title="시리즈" description="주제별로 이어 읽는 글 묶음">
+	<h1>시리즈</h1>
+	<div class="list">
+		{keys.map((k) => (
+			<a class="series" href={`/series/${k}/`}>
+				<h2>{SERIES[k].title} <span>{counts[k]}편</span></h2>
+				<p>{SERIES[k].summary}</p>
+			</a>
+		))}
+	</div>
+</Page>
+<style>
+	.list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+	.series { display: block; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; background: var(--panel); }
+	.series:hover { border-color: var(--accent); }
+	.series h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+	.series h2 span { color: var(--mute); font-size: .9rem; font-weight: 400; }
+	.series p { margin: 0; color: var(--mute); }
+</style>
