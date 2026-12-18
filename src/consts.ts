@@ -9,8 +9,8 @@ export const GITHUB_URL = 'https://github.com/jacksimuse';
 /** 시리즈: 글은 반드시 이 중 하나에 속한다 */
 export const SERIES = {
 	'robot-engineer-track': {
-		title: '로봇 엔지니어 트랙',
-		summary: '배포판 · ROS 2 핵심 · C++ 노드 · ros2_control · Nav2 · 현장 하드웨어까지, 레벨별로 직접 돌려 보고 실측으로 정리',
+		title: '제조 · 물류 산업 현장용 로봇 엔지니어 학습 기록',
+		summary: '주문 한 건을 입고부터 출하까지 로봇으로 흘려보내는 공장을 기획하고, 거기서 생기는 문제를 평일마다 하루 한 편씩 풀어 남기는 기록',
 	},
 	'dli-extended': {
 		title: 'DLI 과정 확장 실습',
