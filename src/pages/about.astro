@@ -2,29 +2,6 @@
 import Page from '../layouts/Page.astro';
 import { GITHUB_URL } from '../consts';
 
-const courseSteps = [
-	{
-		stage: 'STEP 1 · 개발환경 & AI 기초 역량',
-		detail: '리눅스 로봇 개발환경, 파이썬 자율시스템 기초, 머신러닝·딥러닝(Physical AI 코어), LLM·로컬 RAG',
-	},
-	{
-		stage: 'STEP 2 · ROS 2 & 로봇 시뮬레이션 입문',
-		detail: 'ROS 2 기초(노드·토픽·서비스·액션·DDS·Lifecycle), NVIDIA DLI 1(FK/IK·TF·PID), NVIDIA DLI 2(Isaac Sim · URDF→USD · 센서 시뮬레이션)',
-	},
-	{
-		stage: 'STEP 3 · 강화학습 & 자율 로봇 심화',
-		detail: 'NVIDIA DLI 3(Isaac Lab PPO·SAC 병렬 강화학습), NVIDIA DLI 4(Isaac ROS GPU 가속 인식 · SLAM · Nav2), NVIDIA DLI 5(매니퓰레이션 · MoveIt 모션 플래닝)',
-	},
-	{
-		stage: 'STEP 4 · OpenUSD & 디지털 트윈',
-		detail: 'NVIDIA DLI 6(OpenUSD Stage · Composition Arc · Omniverse 디지털 트윈), NVIDIA DLI 7(합성데이터 SDG · 도메인 랜덤화 · Replicator), NVIDIA DLI 8(OpenUSD 자격인증 대비)',
-	},
-	{
-		stage: 'STEP 5 · 실전 로봇 제어 & 캡스톤',
-		detail: 'ros2_control · MoveIt 2 실물 로봇 인터페이싱, OpenCV · 3D 비전, Isaac Lab 정책·모방학습 & Sim-to-Real 최적화, 멀티모달 인터랙션(VLA) · Jetson Orin Nano 실물 로봇 캡스톤',
-	},
-];
-
 const skillGroups = [
 	{
 		label: '로보틱스 · 시뮬레이션',
@@ -87,35 +64,6 @@ const recentProjects = [
 		description:
 			'박람회 전용 태블릿 리모컨 개발. 로컬 서버 기반 Wi-Fi 통신으로 태블릿과 PC를 연동해 버튼 입력 시 지정 영상을 LED에 즉시 송출하는 구조 설계.',
 	},
-	{
-		period: '2026.03',
-		title: '선그로우 태블릿 리모컨 · 터치 게임',
-		stack: ['HTML5', 'CSS 3', 'JavaScript'],
-		description:
-			'선그로우 파워 코리아 박람회용 LED 송출 태블릿 리모컨 및 연타 충전 방식 HTML5 터치 게임 개발. 자체 로컬 서버와 Wi-Fi로 태블릿-PC 연동 구성.',
-	},
-	{
-		period: '2026.02 – 2026.04',
-		title: '라이트썬 기업 사이트 개발',
-		stack: ['JavaScript', 'HTML5', 'CSS 3'],
-		description:
-			'고객사가 직접 운영·수정할 수 있도록 아임웹 기반으로 구축하고 코드 개발과 이미지 작업을 전담.',
-		link: 'https://lightsun.co.kr/',
-	},
-	{
-		period: '2025.09',
-		title: '한국전기공사협회 룰렛 이벤트',
-		stack: ['C#', 'WinForm'],
-		description:
-			'사내 이벤트용 C# WinForm 룰렛 프로그램 개발. 상품 등록 및 잔여 수량에 따라 당첨 비율이 자동 조정되도록 구현.',
-	},
-	{
-		period: '2025.08',
-		title: '선그로우 박람회 룰렛 이벤트',
-		stack: ['C#', 'WinForm'],
-		description:
-			'선그로우 파워 코리아 박람회용 C# WinForm 룰렛 프로그램 개발. 상품·수량 기반 당첨 확률 자동 보정 기능 구현.',
-	},
 ];
 
 const industrialProjects = [
@@ -140,34 +88,6 @@ const industrialProjects = [
 		description:
 			'물류창고 렉 단위 LED 센서 연동 제품 확인·입출고 정보 전달, 자동 라벨링 및 구역별 분류 자동화 시스템 개발.',
 	},
-	{
-		period: '2022.11 – 2023.02',
-		title: '위허들링 물류 입고 자동화 시스템',
-		stack: ['C#', 'PLC', 'Oracle', 'MSSQL'],
-		description:
-			'식품 패킹 정보 및 작업 진척도 모니터링 프로그램, 자동 라벨링 및 분류 자동화 시스템 개발.',
-	},
-	{
-		period: '2022.08 – 2023.08',
-		title: '파스토 · 부릉 · 로레알 · 쿠팡 라벨러 프로그램 개발',
-		stack: ['C#', 'PLC', 'Oracle', 'MSSQL'],
-		description:
-			'물류 시스템용 라벨 프로그램 개발. 서버 데이터 연동 기반 내용물 및 구역별 체킹 기능 구현.',
-	},
-	{
-		period: '2022.03 – 2022.06',
-		title: '교동식품 POP 시스템 (서브리딩)',
-		stack: ['C#', 'MSSQL'],
-		description:
-			'식품 종류·공정별 데이터베이스 분류 설계 및 제품별 생산 현황·소요 자재·창고 재고 수량을 파악하는 POP 프로그램 개발.',
-	},
-	{
-		period: '2021.11 – 2022.06',
-		title: 'SY테크 한국 공장 MES · POP / 베트남 공장 FTP 프로그램',
-		stack: ['C#', 'MSSQL'],
-		description:
-			'입출고 데이터 추적 MES, 생산 진행·라벨링 POP 및 FTP 기반 베트남 공장 서버 원격 제어 프로그램 개발.',
-	},
 ];
 
 const teachingHistory = [
@@ -184,29 +104,17 @@ const teachingHistory = [
 	<h1>소개</h1>
 
 	<section class="course-card" aria-labelledby="current-course">
-		<p class="eyebrow">NVIDIA AI CAMPUS · AI ROBOTICS 엔지니어 과정 · 2026.10.12 – 2027.04 말</p>
+		<p class="eyebrow">CURRENT ROBOTICS COURSE · 2026.10.12 – 2027.04 말</p>
 		<h2 id="current-course">현재 진행 중인 로봇 과정</h2>
 		<p>
-			고용노동부 K-디지털 트레이닝 <b>NVIDIA AI CAMPUS — AI Robotics 엔지니어 과정</b>(고용24 과정명: AI융합가 첨단산업 AX ·
-			<b>2026년 10월 12일 ~ 2027년 4월 말</b>, 총 960시간 오프라인 · 성수 엑스와이지 아카데미)을 수강하고 있습니다.
-			로보틱스 · 제조 · 물류 · 자율주행 등 <b>Physical AI</b> 산업 현장을 목표로, NVIDIA DLI 인증 강사 직강과
-			비전 카메라 · 그리퍼를 갖춘 풀옵션 로봇 워크스테이션 환경에서 <b>Isaac Sim · OpenUSD · Isaac ROS · Isaac Lab · ROS 2 · VLM · Sim-to-Real</b>과
-			실물 로봇 캡스톤 프로젝트까지 전 과정을 실습합니다.
-		</p>
-		<ul class="course-list">
-			{courseSteps.map((s) => (
-				<li><b>{s.stage}</b> — {s.detail}</li>
-			))}
-		</ul>
-		<p class="sub-track">
-			정규 커리큘럼과 병행해 <b>로봇 엔지니어 트랙(L0~L6)</b>을 따로 운영하며 ROS 2 배포판 이전, <code>ros2_control</code>, Nav2, Gazebo · MuJoCo · Isaac Sim 비교를
-			<b>직접 실행한 수치</b>로 기록하고 있습니다.
+			고용노동부 K-디지털 트레이닝 <b>NVIDIA AI CAMPUS — AI Robotics 엔지니어 과정</b>(6개월 · 총 960시간 오프라인,
+			<b>2026.10.12 ~ 2027.04 말</b> · 성수 엑스와이지 아카데미)을 수강하고 있습니다.
+			ROS 2 · Isaac Sim · OpenUSD · Isaac Lab · Sim-to-Real 및 실물 로봇 캡스톤까지 Physical AI 기반 로보틱스 전반을 실습하고 있습니다.
 		</p>
 		<p class="course-links">
-			<a href="https://nvidia-aicampus.com/" target="_blank" rel="noopener noreferrer">NVIDIA AI CAMPUS 공식 안내 ↗</a>
-			<a href="/nvidia-dli-robotics/">NVIDIA DLI 학습 기록 사이트 →</a>
+			<a href="https://nvidia-aicampus.com/" target="_blank" rel="noopener noreferrer">과정 공식 안내 ↗</a>
+			<a href="/nvidia-dli-robotics/">NVIDIA DLI 학습 기록 →</a>
 			<a href="/series/robot-engineer-track/">로봇 엔지니어 트랙 →</a>
-			<a href="/projects/">프로젝트 →</a>
 		</p>
 	</section>
 
@@ -215,13 +123,6 @@ const teachingHistory = [
 		하드웨어 제어와 물류·제조 자동화 경험을 바탕으로, 이제는 자율주행(AMR) · 매니퓰레이터 · 시뮬레이션 기반의 <b>로봇 제어 엔지니어</b>로 영역을 확장하며
 		각 단계에서 <b>직접 돌린 결과를 숫자로</b> 남깁니다.
 	</p>
-
-	<h2>글 쓰는 원칙</h2>
-	<ul>
-		<li>직접 실행한 값만 실측으로 쓰고, 계산 · 예상은 "가정" 으로 구분합니다.</li>
-		<li>배포판 · 패키지 버전 · 실행 명령을 함께 적어 다시 재현할 수 있게 합니다.</li>
-		<li>틀린 가설도 지우지 않고, 왜 틀렸는지 적습니다.</li>
-	</ul>
 
 	<h2>환경</h2>
 	<p>Ubuntu 24.04 · ROS 2 Jazzy (Humble 은 Docker) · Isaac Sim 5.1 · Isaac Lab · Gazebo Harmonic · MuJoCo</p>
@@ -277,10 +178,7 @@ const teachingHistory = [
 						<h4>{p.title}</h4>
 						<span class="period">{p.period}</span>
 					</div>
-					<p>
-						{p.description}
-						{p.link && <> (<a href={p.link} target="_blank" rel="noopener noreferrer">{p.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>)</>}
-					</p>
+					<p>{p.description}</p>
 					<p class="stack">{p.stack.join(' · ')}</p>
 				</article>
 			))}
@@ -346,19 +244,6 @@ const teachingHistory = [
 		font-size: 1.35rem;
 	}
 	.course-card p { margin: .5rem 0; }
-	.course-list {
-		margin: .7rem 0;
-		padding-inline-start: 1.2rem;
-		font-size: .95rem;
-	}
-	.course-list li { margin: .35rem 0; }
-	.sub-track {
-		font-size: .95rem;
-		color: var(--mute);
-		border-top: 1px solid var(--line);
-		padding-top: .7rem;
-		margin-top: .8rem;
-	}
 	.course-links {
 		display: flex;
 		flex-wrap: wrap;
