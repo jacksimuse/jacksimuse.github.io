@@ -1,17 +1,417 @@
 ---
 import Page from '../layouts/Page.astro';
 import { GITHUB_URL } from '../consts';
+
+const courseSteps = [
+	{
+		stage: 'STEP 1 · 개발환경 & AI 기초 역량',
+		detail: '리눅스 로봇 개발환경, 파이썬 자율시스템 기초, 머신러닝·딥러닝(Physical AI 코어), LLM·로컬 RAG',
+	},
+	{
+		stage: 'STEP 2 · ROS 2 & 로봇 시뮬레이션 입문',
+		detail: 'ROS 2 기초(노드·토픽·서비스·액션·DDS·Lifecycle), NVIDIA DLI 1(FK/IK·TF·PID), NVIDIA DLI 2(Isaac Sim · URDF→USD · 센서 시뮬레이션)',
+	},
+	{
+		stage: 'STEP 3 · 강화학습 & 자율 로봇 심화',
+		detail: 'NVIDIA DLI 3(Isaac Lab PPO·SAC 병렬 강화학습), NVIDIA DLI 4(Isaac ROS GPU 가속 인식 · SLAM · Nav2), NVIDIA DLI 5(매니퓰레이션 · MoveIt 모션 플래닝)',
+	},
+	{
+		stage: 'STEP 4 · OpenUSD & 디지털 트윈',
+		detail: 'NVIDIA DLI 6(OpenUSD Stage · Composition Arc · Omniverse 디지털 트윈), NVIDIA DLI 7(합성데이터 SDG · 도메인 랜덤화 · Replicator), NVIDIA DLI 8(OpenUSD 자격인증 대비)',
+	},
+	{
+		stage: 'STEP 5 · 실전 로봇 제어 & 캡스톤',
+		detail: 'ros2_control · MoveIt 2 실물 로봇 인터페이싱, OpenCV · 3D 비전, Isaac Lab 정책·모방학습 & Sim-to-Real 최적화, 멀티모달 인터랙션(VLA) · Jetson Orin Nano 실물 로봇 캡스톤',
+	},
+];
+
+const skillGroups = [
+	{
+		label: '로보틱스 · 시뮬레이션',
+		items: ['ROS 2 (Jazzy / Humble)', 'ros2_control', 'Nav2', 'MoveIt 2', 'Isaac Sim 5.1', 'Isaac ROS', 'Isaac Lab', 'OpenUSD', 'Gazebo Harmonic', 'MuJoCo'],
+	},
+	{
+		label: '언어 · 하드웨어 제어',
+		items: ['C#', 'C++', 'C', 'Python', 'Java', 'PLC', 'Arduino', 'WPF', 'Unity'],
+	},
+	{
+		label: 'DB · 웹 · AI 자동화',
+		items: ['Oracle', 'MSSQL', 'MySQL', 'React', 'Vue.js', 'JavaScript', 'HTML5 / CSS 3', 'REST API', 'JSON', 'AI Agent (Claude / ChatGPT API)'],
+	},
+];
+
+const careers = [
+	{
+		period: '2022.08 – 2023.08',
+		duration: '1년 1개월',
+		company: '진코퍼레이션',
+		summary: 'MES · WMS 물류 시스템을 통한 스마트 팩토리, 물류·유통 자동화 시스템 구축',
+		stack: ['C#', 'C++', 'C', 'Python', 'Java', 'Oracle', 'MSSQL', 'MySQL', 'PLC'],
+		bullets: [
+			'종근당 · 셀트리온 · 한독 등 제약회사 의약품 AG 통합 시스템 개발',
+			'쿠팡 · 파스토 · 설성푸드 · 하이랜드이노베이션 등 물류·유통회사 WMS 프로그램 개발, 라벨러 · PLC 연동 입출고 자동화 구축',
+		],
+	},
+	{
+		period: '2021.09 – 2022.07',
+		duration: '11개월',
+		company: '도움이티에스',
+		summary: 'MES · ERP 시스템을 도입한 기업용 스마트 팩토리 솔루션 제공',
+		stack: ['C#', 'C++', 'C', 'Python', 'Java', 'Oracle', 'MSSQL', 'MySQL', 'PLC'],
+		bullets: [
+			'MES · POP 프로그램을 통한 기업용 스마트 팩토리 솔루션 개발',
+			'FTP 기반 해외(베트남) 공장 서버 원격 제어 프로그램 개발',
+		],
+	},
+];
+
+const recentProjects = [
+	{
+		period: '2026.05 – 진행중',
+		title: '아르고스 마법의 모자 (AI Agent 기반 커스텀 ERP)',
+		stack: ['REST API', 'React', 'Vue.js', 'JavaScript', 'HTML5', 'CSS 3'],
+		description:
+			'에이전시 아르고스 전용 업무 자동화 ERP 개발. Claude API · ChatGPT API · Notion API · Naver Works API를 연동해 프로젝트 문의부터 개요 전달, 직원별 업무 배정·취합, 세금계산서 발행까지 전 과정을 AI Agent가 관리하는 플로우 구축.',
+	},
+	{
+		period: '2026.05',
+		title: '베올리아 서울 트레블 미션 게임',
+		stack: ['HTML5', 'CSS 3', 'JavaScript', 'REST API'],
+		description:
+			'외국계 기업 베올리아의 서울 여행 콘셉트 온·오프라인 모바일 미션 게임 개발. GPS · 네이버 지도 연동, 사진 미션 AI 자동 검수(1차) 및 진행자 직접 검수·메시지 전송(2차), 실시간 팀 위치·점수 랭킹 대시보드 구현.',
+	},
+	{
+		period: '2026.04',
+		title: 'GS Global 태블릿 리모컨 개발',
+		stack: ['Local Server', 'Wi-Fi', 'LED 연동'],
+		description:
+			'박람회 전용 태블릿 리모컨 개발. 로컬 서버 기반 Wi-Fi 통신으로 태블릿과 PC를 연동해 버튼 입력 시 지정 영상을 LED에 즉시 송출하는 구조 설계.',
+	},
+	{
+		period: '2026.03',
+		title: '선그로우 태블릿 리모컨 · 터치 게임',
+		stack: ['HTML5', 'CSS 3', 'JavaScript'],
+		description:
+			'선그로우 파워 코리아 박람회용 LED 송출 태블릿 리모컨 및 연타 충전 방식 HTML5 터치 게임 개발. 자체 로컬 서버와 Wi-Fi로 태블릿-PC 연동 구성.',
+	},
+	{
+		period: '2026.02 – 2026.04',
+		title: '라이트썬 기업 사이트 개발',
+		stack: ['JavaScript', 'HTML5', 'CSS 3'],
+		description:
+			'고객사가 직접 운영·수정할 수 있도록 아임웹 기반으로 구축하고 코드 개발과 이미지 작업을 전담.',
+		link: 'https://lightsun.co.kr/',
+	},
+	{
+		period: '2025.09',
+		title: '한국전기공사협회 룰렛 이벤트',
+		stack: ['C#', 'WinForm'],
+		description:
+			'사내 이벤트용 C# WinForm 룰렛 프로그램 개발. 상품 등록 및 잔여 수량에 따라 당첨 비율이 자동 조정되도록 구현.',
+	},
+	{
+		period: '2025.08',
+		title: '선그로우 박람회 룰렛 이벤트',
+		stack: ['C#', 'WinForm'],
+		description:
+			'선그로우 파워 코리아 박람회용 C# WinForm 룰렛 프로그램 개발. 상품·수량 기반 당첨 확률 자동 보정 기능 구현.',
+	},
+];
+
+const industrialProjects = [
+	{
+		period: '2023.06 – 2023.08',
+		title: '종근당 의약품 일련번호 AG 시스템',
+		stack: ['C#', 'WPF', 'Oracle', 'MSSQL', 'PLC'],
+		description:
+			'수출 의약품 패키징 분류 및 바코드 기반 입고·추가·폐기·재생산 전산 관리 프로그램 추가 개발 및 유지보수. 러시아·우즈베키스탄 수출 대응 Google API 번역 기능 탑재.',
+	},
+	{
+		period: '2023.01 – 2023.07',
+		title: '하이랜드이노베이션 대형 물류 입고 자동화 시스템',
+		stack: ['C#', 'Java', 'JSON', 'Oracle', 'MSSQL', 'PLC'],
+		description:
+			'입고 팔렛트 바코드(1차)와 박스 바코드(2차)를 수집해 자동 입출고 처리하는 WMS 프로그램 개발. PLC 연동 컨베이어 제어 및 자동·수동 수집 모드 지원.',
+	},
+	{
+		period: '2023.01 – 2023.03',
+		title: '설성푸드 물류 입고 자동화 시스템',
+		stack: ['C#', 'PLC', 'Oracle', 'MSSQL'],
+		description:
+			'물류창고 렉 단위 LED 센서 연동 제품 확인·입출고 정보 전달, 자동 라벨링 및 구역별 분류 자동화 시스템 개발.',
+	},
+	{
+		period: '2022.11 – 2023.02',
+		title: '위허들링 물류 입고 자동화 시스템',
+		stack: ['C#', 'PLC', 'Oracle', 'MSSQL'],
+		description:
+			'식품 패킹 정보 및 작업 진척도 모니터링 프로그램, 자동 라벨링 및 분류 자동화 시스템 개발.',
+	},
+	{
+		period: '2022.08 – 2023.08',
+		title: '파스토 · 부릉 · 로레알 · 쿠팡 라벨러 프로그램 개발',
+		stack: ['C#', 'PLC', 'Oracle', 'MSSQL'],
+		description:
+			'물류 시스템용 라벨 프로그램 개발. 서버 데이터 연동 기반 내용물 및 구역별 체킹 기능 구현.',
+	},
+	{
+		period: '2022.03 – 2022.06',
+		title: '교동식품 POP 시스템 (서브리딩)',
+		stack: ['C#', 'MSSQL'],
+		description:
+			'식품 종류·공정별 데이터베이스 분류 설계 및 제품별 생산 현황·소요 자재·창고 재고 수량을 파악하는 POP 프로그램 개발.',
+	},
+	{
+		period: '2021.11 – 2022.06',
+		title: 'SY테크 한국 공장 MES · POP / 베트남 공장 FTP 프로그램',
+		stack: ['C#', 'MSSQL'],
+		description:
+			'입출고 데이터 추적 MES, 생산 진행·라벨링 POP 및 FTP 기반 베트남 공장 서버 원격 제어 프로그램 개발.',
+	},
+];
+
+const teachingHistory = [
+	{ period: '2026.03 – 2026.07', org: '한국폴리텍 아산캠퍼스 (반도체 장비과)', subject: '시스템제어프로그래밍 / 시스템소프트웨어 / AI소프트웨어활용 및 코딩' },
+	{ period: '2025.09', org: '한국기술교육대학교', subject: '삼성디스플레이 PC IM' },
+	{ period: '2025.03 – 2025.07', org: '한국폴리텍 아산캠퍼스 (반도체 장비과)', subject: 'AI소프트웨어활용 및 코딩 / 딥신호처리' },
+	{ period: '2024.12', org: '한국 청소년 체험세상', subject: '빅데이터 전문가 직업 진로 교육 / AI 전문가 직업 진로 교육' },
+	{ period: '2024.11', org: '스코프랩스', subject: 'UIPA × 솔트룩스 수료식 심사' },
+	{ period: '2024.10', org: '목포대학교', subject: '첨단 조선해양 디지털 제조 기술 교육' },
+	{ period: '2023.08 – 2023.11', org: '안양공고', subject: 'C언어를 통한 기계 제어' },
+];
 ---
-<Page title="소개" description="로봇 제어 엔지니어를 준비하며 ROS 2 · ros2_control · Nav2 · 시뮬레이터를 실측으로 공부하는 기록">
+<Page title="소개" description="스마트 팩토리·PLC 자동화 경력을 바탕으로 NVIDIA DLI 로보틱스 과정과 ROS 2 실측 학습을 이어가는 최재훈의 소개 및 이력">
 	<h1>소개</h1>
-	<p>로봇 제어 엔지니어를 준비하고 있습니다. ROS 2 배포판 차이부터 ros2_control, Nav2, 현장 하드웨어까지 레벨을 나눠 공부하고, 각 단계에서 <b>직접 돌린 결과를 숫자로</b> 남깁니다.</p>
+
+	<section class="course-card" aria-labelledby="current-course">
+		<p class="eyebrow">NVIDIA AI CAMPUS · AI ROBOTICS 엔지니어 과정 · 2026.10.12 – 2027.04 말</p>
+		<h2 id="current-course">현재 진행 중인 로봇 과정</h2>
+		<p>
+			고용노동부 K-디지털 트레이닝 <b>NVIDIA AI CAMPUS — AI Robotics 엔지니어 과정</b>(고용24 과정명: AI융합가 첨단산업 AX ·
+			<b>2026년 10월 12일 ~ 2027년 4월 말</b>, 총 960시간 오프라인 · 성수 엑스와이지 아카데미)을 수강하고 있습니다.
+			로보틱스 · 제조 · 물류 · 자율주행 등 <b>Physical AI</b> 산업 현장을 목표로, NVIDIA DLI 인증 강사 직강과
+			비전 카메라 · 그리퍼를 갖춘 풀옵션 로봇 워크스테이션 환경에서 <b>Isaac Sim · OpenUSD · Isaac ROS · Isaac Lab · ROS 2 · VLM · Sim-to-Real</b>과
+			실물 로봇 캡스톤 프로젝트까지 전 과정을 실습합니다.
+		</p>
+		<ul class="course-list">
+			{courseSteps.map((s) => (
+				<li><b>{s.stage}</b> — {s.detail}</li>
+			))}
+		</ul>
+		<p class="sub-track">
+			정규 커리큘럼과 병행해 <b>로봇 엔지니어 트랙(L0~L6)</b>을 따로 운영하며 ROS 2 배포판 이전, <code>ros2_control</code>, Nav2, Gazebo · MuJoCo · Isaac Sim 비교를
+			<b>직접 실행한 수치</b>로 기록하고 있습니다.
+		</p>
+		<p class="course-links">
+			<a href="https://nvidia-aicampus.com/" target="_blank" rel="noopener noreferrer">NVIDIA AI CAMPUS 공식 안내 ↗</a>
+			<a href="/nvidia-dli-robotics/">NVIDIA DLI 학습 기록 사이트 →</a>
+			<a href="/series/robot-engineer-track/">로봇 엔지니어 트랙 →</a>
+			<a href="/projects/">프로젝트 →</a>
+		</p>
+	</section>
+
+	<p>
+		스마트 팩토리(MES · WMS · PLC 기기 통신)와 현장 자동화 시스템을 구축해 온 개발자 <b>최재훈</b>입니다.
+		하드웨어 제어와 물류·제조 자동화 경험을 바탕으로, 이제는 자율주행(AMR) · 매니퓰레이터 · 시뮬레이션 기반의 <b>로봇 제어 엔지니어</b>로 영역을 확장하며
+		각 단계에서 <b>직접 돌린 결과를 숫자로</b> 남깁니다.
+	</p>
+
 	<h2>글 쓰는 원칙</h2>
 	<ul>
 		<li>직접 실행한 값만 실측으로 쓰고, 계산 · 예상은 "가정" 으로 구분합니다.</li>
 		<li>배포판 · 패키지 버전 · 실행 명령을 함께 적어 다시 재현할 수 있게 합니다.</li>
 		<li>틀린 가설도 지우지 않고, 왜 틀렸는지 적습니다.</li>
 	</ul>
+
 	<h2>환경</h2>
-	<p>Ubuntu 24.04 · ROS 2 Jazzy (Humble 은 Docker) · Isaac Sim 5.1 · Gazebo Harmonic · MuJoCo</p>
-	<p>과정 노트: <a href="/nvidia-dli-robotics/">NVIDIA DLI 로보틱스 학습 기록</a> · 코드: <a href={GITHUB_URL}>GitHub</a></p>
+	<p>Ubuntu 24.04 · ROS 2 Jazzy (Humble 은 Docker) · Isaac Sim 5.1 · Isaac Lab · Gazebo Harmonic · MuJoCo</p>
+	<p>
+		과정 노트: <a href="/nvidia-dli-robotics/">NVIDIA DLI 로보틱스 학습 기록</a> ·
+		코드: <a href={GITHUB_URL}>GitHub</a> ·
+		이메일: <a href="mailto:cjh930306@naver.com">cjh930306@naver.com</a>
+	</p>
+
+	<hr />
+
+	<section aria-labelledby="resume">
+		<h2 id="resume">이력</h2>
+		<p class="summary">
+			하드웨어 제어와 PLC 통신 기반의 자동화 시스템 개발(쿠팡 · 종근당 · 파스토 · 설성푸드 등 다수 현장)에 강점이 있으며,
+			최근에는 AI Agent 기반 기업 전용 커스텀 ERP 구축과 대학·교육기관 강의도 병행해 왔습니다.
+		</p>
+
+		<h3>기술 스택</h3>
+		<div class="skills">
+			{skillGroups.map((group) => (
+				<div class="skill-row">
+					<span class="skill-label">{group.label}</span>
+					<div class="chips">
+						{group.items.map((item) => <span class="chip">{item}</span>)}
+					</div>
+				</div>
+			))}
+		</div>
+
+		<h3>경력 <span class="meta-inline">(개발 경력 2년 0개월)</span></h3>
+		<div class="card-list">
+			{careers.map((c) => (
+				<article class="item-card">
+					<div class="item-head">
+						<h4>{c.company}</h4>
+						<span class="period">{c.period} ({c.duration})</span>
+					</div>
+					<p class="item-sub">{c.summary}</p>
+					<ul>
+						{c.bullets.map((b) => <li>{b}</li>)}
+					</ul>
+					<p class="stack">{c.stack.join(' · ')}</p>
+				</article>
+			))}
+		</div>
+
+		<h3>주요 프로젝트 — AI 자동화 · 웹 · 인터랙티브</h3>
+		<div class="card-list">
+			{recentProjects.map((p) => (
+				<article class="item-card">
+					<div class="item-head">
+						<h4>{p.title}</h4>
+						<span class="period">{p.period}</span>
+					</div>
+					<p>
+						{p.description}
+						{p.link && <> (<a href={p.link} target="_blank" rel="noopener noreferrer">{p.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>)</>}
+					</p>
+					<p class="stack">{p.stack.join(' · ')}</p>
+				</article>
+			))}
+		</div>
+
+		<h3>주요 프로젝트 — 스마트 팩토리 · 물류 자동화</h3>
+		<div class="card-list">
+			{industrialProjects.map((p) => (
+				<article class="item-card">
+					<div class="item-head">
+						<h4>{p.title}</h4>
+						<span class="period">{p.period}</span>
+					</div>
+					<p>{p.description}</p>
+					<p class="stack">{p.stack.join(' · ')}</p>
+				</article>
+			))}
+		</div>
+
+		<h3>강의 · 교육 이력</h3>
+		<table>
+			<thead>
+				<tr>
+					<th>기간</th>
+					<th>기관</th>
+					<th>과목 · 내용</th>
+				</tr>
+			</thead>
+			<tbody>
+				{teachingHistory.map((t) => (
+					<tr>
+						<td class="nowrap">{t.period}</td>
+						<td>{t.org}</td>
+						<td>{t.subject}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+
+		<h3>학력</h3>
+		<p><b>부경대학교</b> 공업화학과 (4년제) · 2019.08 졸업</p>
+	</section>
 </Page>
+
+<style>
+	.course-card {
+		border: 1px solid var(--line);
+		border-inline-start: 4px solid var(--accent);
+		border-radius: 10px;
+		padding: 1.15rem 1.35rem;
+		background: var(--panel);
+		margin: 1.25rem 0 1.75rem;
+	}
+	.eyebrow {
+		color: var(--accent);
+		font-size: .82rem;
+		font-weight: 800;
+		letter-spacing: .04em;
+		margin: 0 0 .25rem;
+	}
+	.course-card h2 {
+		margin: 0 0 .65rem;
+		font-size: 1.35rem;
+	}
+	.course-card p { margin: .5rem 0; }
+	.course-list {
+		margin: .7rem 0;
+		padding-inline-start: 1.2rem;
+		font-size: .95rem;
+	}
+	.course-list li { margin: .35rem 0; }
+	.sub-track {
+		font-size: .95rem;
+		color: var(--mute);
+		border-top: 1px solid var(--line);
+		padding-top: .7rem;
+		margin-top: .8rem;
+	}
+	.course-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5rem 1.2rem;
+		font-weight: 600;
+		font-size: .95rem;
+		margin-bottom: 0;
+	}
+	.summary { color: var(--mute); }
+	.meta-inline { font-size: .9rem; font-weight: 400; color: var(--mute); }
+	.skills { display: grid; gap: .75rem; margin: .8rem 0 1.5rem; }
+	.skill-row {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: .5rem 1rem;
+		align-items: start;
+		padding-bottom: .7rem;
+		border-bottom: 1px solid var(--line);
+	}
+	@media (max-width: 640px) {
+		.skill-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+	}
+	.skill-label { font-weight: 700; font-size: .92rem; color: var(--mute); }
+	.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+	.chip {
+		font-size: .84rem;
+		padding: .15rem .5rem;
+		border-radius: 6px;
+		background: var(--code-bg);
+		border: 1px solid var(--line);
+		line-height: 1.45;
+	}
+	.card-list { display: grid; gap: .85rem; margin: .75rem 0 1.5rem; }
+	.item-card {
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: .95rem 1.15rem;
+		background: var(--panel);
+	}
+	.item-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: .5rem 1rem;
+		flex-wrap: wrap;
+		margin-bottom: .35rem;
+	}
+	.item-head h4 { margin: 0; font-size: 1.05rem; }
+	.period { font-size: .86rem; color: var(--mute); white-space: nowrap; }
+	.item-sub { margin: .2rem 0 .45rem; font-size: .95rem; color: var(--mute); }
+	.item-card p { margin: .35rem 0; font-size: .95rem; }
+	.item-card ul { margin: .35rem 0 .5rem; padding-inline-start: 1.2rem; font-size: .95rem; }
+	.item-card li { margin: .2rem 0; }
+	.stack { color: var(--mute); font-size: .86rem !important; margin-bottom: 0 !important; }
+	.nowrap { white-space: nowrap; }
+</style>
